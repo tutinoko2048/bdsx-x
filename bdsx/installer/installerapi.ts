@@ -41,6 +41,7 @@ function replaceVariable(str: string): string {
  */
 const BDSX_CORE_SHA256: Record<string, string | undefined> = {
     "2.0.1": "41f74be497e83ceec49a7a16210242b372677b3b6df4407e07e75832939bc2d5",
+    "3.0.0": "187e266fd799567b4d3fa3b6154b60ed16f0eb095cc0fa553cb92308c4fcc5fa",
 };
 
 const VCRUNTIME_COPY = "VCRUNTIME140_1_.dll";

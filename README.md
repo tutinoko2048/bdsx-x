@@ -1,6 +1,6 @@
 # BDSX : BDS + node.js
 
-> **bdsx-x is an unofficial port of [BDSX](https://github.com/bdsx/bdsx) to Bedrock Dedicated Server 1.26.66.1 (Windows x64), on a new core that runs node.js 22 (V8) in place of ChakraCore.**
+> **bdsx-x is an unofficial port of [BDSX](https://github.com/bdsx/bdsx) to Bedrock Dedicated Server 1.26.66.1 (Windows x64), on a new core that runs node.js 26 (V8) in place of ChakraCore.**
 > It is not part of the BDSX project. Please report problems with this port [here](https://github.com/TAKUANf/bdsx-x/issues), not to the BDSX project.
 > What works and what is still unverified is listed under [Port status](#port-status-bds-126661).
 
@@ -11,7 +11,7 @@ BDSX is a modification of Minecraft Bedrock Dedicated Server, supporting [node.j
 
 -   OS: Windows. Linux with Wine has not been tried with this port.
 -   All Minecraft BDS features
--   node.js 22 with V8 inside the server, see [The core](#the-core)
+-   node.js 26 with V8 inside the server, see [The core](#the-core)
 -   Debug with Visual Studio Code (You can debug plugins too)
 -   Intercept network packets
 -   [Custom Commands](https://github.com/bdsx/bdsx/wiki/Custom-Commands)
@@ -35,7 +35,7 @@ events.packetAfter(MinecraftPacketIds.Login).on((ptr, networkIdentifier, packetI
 
 -   Requirements
     -   Windows 10 or newer (x64)
-    -   [node.js](https://nodejs.org/), tested with version 22. It builds the TypeScript and runs the installer; the server itself runs on the node.js 22 that comes with the core.
+    -   [node.js](https://nodejs.org/), tested with version 26. It builds the TypeScript and runs the installer; the server itself runs on the node.js 26 that comes with the core.
 -   Recommended
     -   [GIT](https://git-scm.com/download), to update the project with `git pull`
     -   [VSCode](https://code.visualstudio.com/)
@@ -106,7 +106,7 @@ Run `bdsx.bat` to start BDSX
 
 ## Port status (BDS 1.26.66.1)
 
-Upstream BDSX targets BDS 1.21.3.01 on a core built on ChakraCore. This repository moves it to **BDS 1.26.66.1 for Windows x64** (network protocol 2225) and to a new core, 2.0.1, built on node.js 22 with V8 ([The core](#the-core)).
+Upstream BDSX targets BDS 1.21.3.01 on a core built on ChakraCore. This repository moves it to **BDS 1.26.66.1 for Windows x64** (network protocol 2225) and to a new core, 3.0.0, built on node.js 26 with V8 ([The core](#the-core)).
 
 -   **Symbols.** There is no symbol cache for this server build, so the addresses BDSX needs are bundled in [`bdsx/installer/symbols/1.26.66.1-win-x64.json`](bdsx/installer/symbols/1.26.66.1-win-x64.json) (602 names). `npm i` downloads the server and packs the list into `bedrock_server/pdbcache.bin`.
 -   **Startup.** The stock project (`index.ts` with `example_and_test`) starts without a single `Symbol not found` message; before the port there were about 400.
@@ -193,13 +193,13 @@ The native part of BDSX is three DLLs in the folder of `bedrock_server.exe`:
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
 | `VCRUNTIME140_1.dll` | Loaded by the server in place of the Visual C++ runtime of that name; it starts `bdsx_core.dll`.                                        |
 | `bdsx_core.dll`      | The BDSX core: pointers, native calls, hooks and the embedded node.js.                                                                  |
-| `libnode.dll`        | node.js v22.12.0 with V8 as a shared library, unchanged from the prebuilt package of [LiteLDev/node](https://github.com/LiteLDev/node). |
+| `libnode.dll`        | node.js v26.14.0 with V8 as a shared library, built from the unchanged source of that release.                                          |
 
 They come as `bdsx-core-<version>.zip` from the [releases](https://github.com/TAKUANf/bdsx-x-core/releases) of [bdsx-x-core](https://github.com/TAKUANf/bdsx-x-core), where the source of the core is, together with their licence texts. `VCRUNTIME140_1_.dll`, which the project has in `bedrock_server`, is the Visual C++ runtime itself under another name; if it is missing, the installer copies it from the Windows system folder.
 
 Compared with the ChakraCore core of upstream BDSX (1.0.14.2), measured on BDS 1.26.66.1:
 
--   Scripts run on node.js 22: current JavaScript and npm packages that need a modern node.js.
+-   Scripts run on node.js 26: current JavaScript and npm packages that need a modern node.js.
 -   On one machine, on a performance core: `ptr.add` takes 0.88 µs where the old core took 0.87 µs, `ptr.as(Vec3)` 0.98 µs against 1.31 µs, and a native call that returns a `Vec3` 1.8 µs against 2.8 µs. On an efficiency core `ptr.add` is about 5% slower than before and the other two are faster.
 -   The server commits about 340 to 560 MiB in the tests of this repository, where the old core needed about 1.3 GiB.
 

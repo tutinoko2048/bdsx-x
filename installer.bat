@@ -37,7 +37,7 @@ where npm >nul 2>&1
 if errorlevel 1 goto :no_node
 set "NODE_MAJOR=0"
 for /f "usebackq" %%v in (`node -p "parseInt(process.versions.node)"`) do set "NODE_MAJOR=%%v"
-if %NODE_MAJOR% LSS 18 echo [installer] Warning: node.js %NODE_MAJOR% is old. BDSX-X is tested with node.js 22; version 18 or newer is recommended.
+if %NODE_MAJOR% LSS 18 echo [installer] Warning: node.js %NODE_MAJOR% is old. BDSX-X is tested with node.js 26; version 18 or newer is recommended.
 
 rem ---------------------------------------------------------------- the project
 if exist "%TARGET%\bdsx.bat" goto :have_project

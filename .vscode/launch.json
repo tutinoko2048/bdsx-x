@@ -5,7 +5,7 @@
     "version": "0.2.0",
     "configurations": [
         {
-            // The server runs node.js 22 inside. It opens the node.js inspector on the port given here, and VSCode
+            // The server runs node.js 26 inside. It opens the node.js inspector on the port given here, and VSCode
             // attaches to that port. To use another port, change it in both lines.
             "runtimeExecutable": "${workspaceFolder}/bedrock_server/bedrock_server.exe",
             "cwd": "${workspaceFolder}/bedrock_server",
