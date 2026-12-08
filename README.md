@@ -106,7 +106,7 @@ Run `bdsx.bat` to start BDSX
 
 ## Port status (BDS 1.26.66.1)
 
-Upstream BDSX targets BDS 1.21.3.01 on a core built on ChakraCore. This repository moves it to **BDS 1.26.66.1 for Windows x64** (network protocol 2225) and to a new core, 3.0.0, built on node.js 26 with V8 ([The core](#the-core)).
+Upstream BDSX targets BDS 1.21.3.01 on a core built on ChakraCore. This repository moves it to **BDS 1.26.66.1 for Windows x64** (network protocol 2225) and to a new core built on node.js 26 with V8 ([The core](#the-core)).
 
 -   **Symbols.** There is no symbol cache for this server build, so the addresses BDSX needs are bundled in [`bdsx/installer/symbols/1.26.66.1-win-x64.json`](bdsx/installer/symbols/1.26.66.1-win-x64.json) (602 names). `npm i` downloads the server and packs the list into `bedrock_server/pdbcache.bin`.
 -   **Startup.** The stock project (`index.ts` with `example_and_test`) starts without a single `Symbol not found` message; before the port there were about 400.
